@@ -880,6 +880,8 @@ absl::StatusOr<llvm::Value*> ElementalIrEmitter::EmitFloatUnaryOp(
   switch (op->opcode()) {
     case HloOpcode::kAcos:
       return EmitAcos(op->shape().element_type(), operand_value);
+    case HloOpcode::kAsin:
+      return EmitAsin(op->shape().element_type(), operand_value);
     case HloOpcode::kAcosh:
       return EmitAcosh(op->shape().element_type(), operand_value);
     case HloOpcode::kConvert: {
@@ -2381,6 +2383,11 @@ absl::StatusOr<llvm::Value*> ElementalIrEmitter::EmitAcos(
 absl::StatusOr<llvm::Value*> ElementalIrEmitter::EmitAcosh(
     PrimitiveType prim_type, llvm::Value* value) {
   return Unimplemented("acosh");
+}
+
+absl::StatusOr<llvm::Value*> ElementalIrEmitter::EmitAsin(
+    PrimitiveType prim_type, llvm::Value* value) {
+  return Unimplemented("asin");
 }
 
 absl::StatusOr<llvm::Value*> ElementalIrEmitter::EmitErf(

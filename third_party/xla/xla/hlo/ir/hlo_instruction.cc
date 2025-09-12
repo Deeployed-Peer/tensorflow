@@ -1496,6 +1496,7 @@ HloInstruction::CreateRngBitGenerator(const Shape& shape, HloInstruction* state,
       return CreateNary(shape, opcode, {operand});
     case HloOpcode::kAcos:
     case HloOpcode::kAcosh:
+    case HloOpcode::kAsin:
     case HloOpcode::kCos:
     case HloOpcode::kErf:
     case HloOpcode::kExp:
@@ -3186,6 +3187,7 @@ bool HloInstruction::IdenticalSlowPath(
     case HloOpcode::kAbs:
     case HloOpcode::kAcos:
     case HloOpcode::kAcosh:
+    case HloOpcode::kAsin:
     case HloOpcode::kAllGatherDone:
     case HloOpcode::kAllReduceDone:
     case HloOpcode::kAtan2:
@@ -3815,6 +3817,7 @@ bool HloInstruction::IsOpElementwise(HloOpcode opcode) {
     case HloOpcode::kAbs:
     case HloOpcode::kAcos:
     case HloOpcode::kAcosh:
+    case HloOpcode::kAsin:
     case HloOpcode::kRoundNearestAfz:
     case HloOpcode::kRoundNearestEven:
     case HloOpcode::kCeil:
@@ -4514,6 +4517,8 @@ absl::Status HloInstruction::Visit(
       return visitor->HandleAcos(this);
     case HloOpcode::kAcosh:
       return visitor->HandleAcosh(this);
+    case HloOpcode::kAsin:
+      return visitor->HandleAsin(this);
     case HloOpcode::kAtan2:
       return visitor->HandleAtan2(this);
     case HloOpcode::kRoundNearestAfz:
@@ -5217,14 +5222,14 @@ bool IsValidResultAccuracy(const ResultAccuracy& accuracy) {
 }
 
 bool IsUnaryOpWithResultAccuracy(HloOpcode opcode) {
-  return opcode == HloOpcode::kAcos || opcode == HloOpcode::kAcosh ||
-         opcode == HloOpcode::kExp || opcode == HloOpcode::kExpm1 ||
-         opcode == HloOpcode::kLog || opcode == HloOpcode::kLog1p ||
-         opcode == HloOpcode::kRsqrt || opcode == HloOpcode::kSqrt ||
-         opcode == HloOpcode::kCbrt || opcode == HloOpcode::kTanh ||
-         opcode == HloOpcode::kCos || opcode == HloOpcode::kSin ||
-         opcode == HloOpcode::kTan || opcode == HloOpcode::kErf ||
-         opcode == HloOpcode::kLogistic;
+  return opcode == HloOpcode::kAsin || opcode == HloOpcode::kAcos ||
+         opcode == HloOpcode::kAcosh || opcode == HloOpcode::kExp ||
+         opcode == HloOpcode::kExpm1 || opcode == HloOpcode::kLog ||
+         opcode == HloOpcode::kLog1p || opcode == HloOpcode::kRsqrt ||
+         opcode == HloOpcode::kSqrt || opcode == HloOpcode::kCbrt ||
+         opcode == HloOpcode::kTanh || opcode == HloOpcode::kCos ||
+         opcode == HloOpcode::kSin || opcode == HloOpcode::kTan ||
+         opcode == HloOpcode::kErf || opcode == HloOpcode::kLogistic;
 }
 
 std::string AlgorithmToString(const PrecisionConfig::Algorithm& algorithm) {

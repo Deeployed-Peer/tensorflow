@@ -447,6 +447,7 @@ constexpr std::array kTestedOpsUnaryElementwise = {
     HloOpcode::kAbs,
     HloOpcode::kAcos,
     HloOpcode::kAcosh,
+    HloOpcode::kAsin,
     HloOpcode::kCbrt,
     HloOpcode::kCeil,
     HloOpcode::kClz,

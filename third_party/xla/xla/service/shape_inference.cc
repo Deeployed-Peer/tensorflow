@@ -365,6 +365,7 @@ absl::StatusOr<DimAndBound> InferMostSpecificDimAndBound(int64_t dim,
       return shape;
     case HloOpcode::kCos:
     case HloOpcode::kSin:
+    case HloOpcode::kAsin:
     case HloOpcode::kExp:
     case HloOpcode::kExpm1:
     case HloOpcode::kLog:
